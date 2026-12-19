@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>할인달력 Deal Calendar</title>
+<meta name="claude:search" content="할인달력(Deal Calendar)은 좋아하는 패션·뷰티 브랜드의 세일 일정을 달력으로 보여주는 앱. 자라, 올리브영, 에잇세컨즈 중 원하는 브랜드를 체크하면 해당 브랜드의 세일 기간만 월간 캘린더에 표시된다. 밝은 종이 느낌의 화면이며 세일 알림, 쇼핑 캘린더, 브랜드 세일 달력과 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f5f2;--surface:#fff;--ink:#1c1b19;--muted:#77746d;--line:#e4e1da;--today:#1c1b19;--todayfg:#fff;
+  --zara:#1c1b19;--oy:#9ac31c;--8s:#2f6fed;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151514;--surface:#1f1f1d;--ink:#f0eee9;--muted:#9a978f;--line:#33322f;--today:#f0eee9;--todayfg:#151514;
+  --zara:#f0eee9;--oy:#a3d242;--8s:#6f9bff;}}
+:root[data-theme="dark"]{
+  --bg:#151514;--surface:#1f1f1d;--ink:#f0eee9;--muted:#9a978f;--line:#33322f;--today:#f0eee9;--todayfg:#151514;
+  --zara:#f0eee9;--oy:#a3d242;--8s:#6f9bff;}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;justify-content:center;height:52px;min-width:100px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;opacity:.5;filter:grayscale(1)}
+.lg{display:block;line-height:1;white-space:nowrap}
+.lg-zara{font:700 27px/1 "Bodoni Moda",Didot,"Times New Roman",serif;letter-spacing:-.01em;color:var(--zara)}
+.lg-oy{font:800 17px/1 "Noto Sans KR",sans-serif;letter-spacing:-.02em;color:var(--oy)}
+.lg-8s{font:500 20px/1 "Noto Sans KR",sans-serif;color:var(--ink);letter-spacing:-.04em}
+.lg-8s b{font-weight:800;font-size:29px;vertical-align:-3px}
+.chip[aria-pressed="true"]{border-color:var(--c);opacity:1;filter:none}
+.bar.dd{font-weight:700}
+.bar.est{opacity:.55}
+.bd{font-style:normal;font-weight:500;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);margin-left:6px;vertical-align:1px}
+:focus-visible{outline:2px solid var(--8s);outline-offset:2px}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.nav h2{font-size:17px;font-weight:700;margin:0}
+.nav button,.link{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.wd{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.wd:first-child,.sun{color:#d5483a}
+.day{min-height:62px;padding:4px 3px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day:hover{background:var(--bg)}
+.day.off{opacity:.3}
+.day.sel{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.n{font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;margin-left:1px}
+.day.today .n{background:var(--today);color:var(--todayfg);font-weight:700}
+.bar{height:5px;border-radius:3px;background:var(--c)}
+.bar.t{height:auto;min-height:15px;padding:0 4px;font-size:10px;line-height:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root:not([data-theme="light"]) .bar.t.dk{color:#151514}
+.list{margin-top:22px}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lh h3{font-size:15px;margin:0}
+.ev{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev b{display:block;font-size:15px}
+.ev span{display:block;color:var(--muted);font-size:13px}
+.ev .en2{color:var(--ink);opacity:.75;font-weight:500;margin-top:1px}
+.ev .dt{margin-top:2px}
+.ev .dt i{font-style:normal;opacity:.5;margin:0 4px}
+.ev .bds{margin-top:6px}
+.bds .bd{display:inline-block;margin:0 6px 0 0}
+.bd small{font-size:10px;opacity:.75}
+.en{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.link .en{margin-left:4px}
+.dot{flex:none;width:4px;border-radius:2px;background:var(--c)}
+.empty{color:var(--muted);padding:14px 0}
+.note{margin-top:26px;color:var(--muted);font-size:12px}
+@media (max-width:520px){.bar.t{font-size:0;min-height:5px;height:5px;padding:0}.bar.dd{font-size:9px;min-height:14px;height:auto;padding:0 3px;line-height:14px}.bar.dd .rest{display:none}.day{min-height:56px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>할인달력 <small class="en" style="font-size:15px;font-weight:500;margin-left:4px">Deal Calendar</small></h1>
+  <p class="sub">보고 싶은 브랜드를 선택하면 세일 일정만 달력에 표시돼요. <span style="opacity:.8">Select a brand to see only its sales on the calendar.</span></p>
+  <div class="brands" id="brands" role="group" aria-label="브랜드 선택"></div>
+  <section class="cal">
+    <div class="nav">
+      <button id="prev" aria-label="이전 달">‹</button>
+      <h2 id="title"></h2>
+      <button id="next" aria-label="다음 달">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="list">
+    <div class="lh"><h3 id="lt"></h3><button class="link" id="clear" hidden>이번 달 전체 보기 <small class="en">View month</small></button></div>
+    <div id="events"></div>
+  </section>
+  <p class="note">※ 2026년 12월 20일 기준으로 보도·공식 안내를 확인한 일정이에요. "예상"은 공식 발표 전이고, 자라는 종료일이 아직 발표되지 않았어요. 실제 일정은 각 브랜드 공지를 확인해 주세요. <span class="en" style="margin:0;font-size:inherit">As of Dec 20, 2026, based on press reports and official announcements. “Expected” means not yet officially announced, and ZARA has not announced an end date. Please check each brand’s official notice.</span></p>
+</main>
+<script>
+// ===== 브랜드 / 일정 데이터: 브랜드를 추가하려면 BRANDS와 EVENTS에 항목을 더하세요 =====
+var BRANDS=[
+  {id:"zara",name:"자라",en:"ZARA",logo:"ZARA",color:"var(--zara)",dark:true},
+  {id:"oy",name:"올리브영",en:"OLIVE YOUNG",logo:"OLIVE YOUNG",color:"var(--oy)"},
+  {id:"8s",name:"에잇세컨즈",en:"8seconds",logo:"<b>8</b>seconds",color:"var(--8s)"}
+];
+var EVENTS=[
+  {b:"8s",t:"FW 슈퍼세일",te:"FW Super Sale",s:"2026-12-10",e:"2027-01-06",st:"확정"},
+  {b:"zara",t:"겨울 시즌오프",te:"Winter Sale",s:"2026-12-16",e:null,st:"확정"},
+  {b:"oy",t:"12월 올영세일",te:"Seasonal Sale",s:"2026-11-29",e:"2026-12-05",st:"확정"},
+  {b:"oy",t:"3월 올영세일",te:"Seasonal Sale",s:"2027-03-01",e:"2027-03-07",st:"예상"}
+];
+// ==============================================================================
+for(var k=0;k<7;k++){var yy=2026+Math.floor((11+k)/12),mm=(11+k)%12;EVENTS.push({b:"oy",t:"올리브 데이",te:"Olive Day",s:ds(yy,mm,25),e:ds(yy,mm,27),st:"정기"})}
+var KEY="sale-cal-brands",today=new Date();
+var st={y:today.getFullYear(),m:today.getMonth(),sel:null,on:BRANDS.map(function(b){return b.id})};
+try{var sv=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(sv))st.on=sv.filter(function(id){return BRANDS.some(function(b){return b.id===id})})}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st.on))}catch(e){}}
+function ds(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function br(id){return BRANDS.filter(function(b){return b.id===id})[0]}
+function act(){return EVENTS.filter(function(e){return st.on.indexOf(e.b)>-1})}
+function fmt(s){var p=s.split("-");return +p[1]+"월 "+ +p[2]+"일"}
+var MF=["January","February","March","April","May","June","July","August","September","October","November","December"],MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],TR={"진행 중":"Ongoing","종료":"Ended","확정":"Confirmed","예상":"Expected","정기":"Regular"};
+function fe(s){var p=s.split("-");return MS[+p[1]-1]+" "+(+p[2])}
+function bg(k){return '<em class="bd">'+k+(TR[k]?' <small>'+TR[k]+'</small>':'')+'</em>'}
+function dd(e){var t=ds(today.getFullYear(),today.getMonth(),today.getDate());var n=Math.round((new Date(e.s)-new Date(t))/864e5);if(n>0)return"D-"+n;if(n===0)return"D-DAY";if(!e.e)return"진행 중";return e.e>=t?"진행 중":"종료"}
+function chips(){
+  var h="";BRANDS.forEach(function(b){var on=st.on.indexOf(b.id)>-1;
+    h+='<button class="chip" style="--c:'+b.color+'" aria-pressed="'+on+'" aria-label="'+b.name+'" data-b="'+b.id+'"><span class="lg lg-'+b.id+'">'+b.logo+'</span></button>'});
+  document.getElementById("brands").innerHTML=h;
+}
+function cal(){
+  var y=st.y,m=st.m,first=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate(),prevLen=new Date(y,m,0).getDate(),ev=act();
+  document.getElementById("title").textContent=MF[m]+" "+y;
+  var h="";["SUN","MON","TUE","WED","THU","FRI","SAT"].forEach(function(w){h+='<div class="wd">'+w+'</div>'});
+  var td=ds(today.getFullYear(),today.getMonth(),today.getDate()),cells=Math.ceil((first+len)/7)*7;
+  for(var i=0;i<cells;i++){
+    var d,off=false,dt;
+    if(i<first){d=prevLen-first+i+1;dt=new Date(y,m-1,d);off=true}
+    else if(i>=first+len){d=i-first-len+1;dt=new Date(y,m+1,d);off=true}
+    else{d=i-first+1;dt=new Date(y,m,d)}
+    var s=ds(dt.getFullYear(),dt.getMonth(),dt.getDate()),bars="";
+    ev.forEach(function(e){if(e.s<=s&&s<=(e.e||e.s)){
+      var b=br(e.b),nm=b.name+" "+e.t,start=e.s===s,lab=start?'<span>D-DAY</span><span class="rest"> '+nm+'</span>':(i%7===0?nm:"&nbsp;");
+      bars+='<div class="bar t'+(start?" dd":"")+(e.st==="예상"?" est":"")+(b.dark?" dk":"")+'" style="--c:'+b.color+'">'+lab+'</div>'}});
+    h+='<button class="day'+(off?" off":"")+(s===td?" today":"")+(s===st.sel?" sel":"")+'" data-d="'+s+'" aria-label="'+fmt(s)+'"><span class="n">'+d+'</span>'+bars+'</button>';
+  }
+  document.getElementById("grid").innerHTML=h;
+}
+function list(){
+  var ev=act(),out,lt=document.getElementById("lt"),h="";
+  if(st.sel){out=ev.filter(function(e){return e.s<=st.sel&&st.sel<=(e.e||e.s)});lt.innerHTML=fmt(st.sel)+" 세일 <small class=\"en\">"+fe(st.sel)+" Sales</small>"}
+  else{var a=ds(st.y,st.m,1),z=ds(st.y,st.m,new Date(st.y,st.m+1,0).getDate());
+    out=ev.filter(function(e){return e.s<=z&&(e.e||e.s)>=a});lt.innerHTML=(st.m+1)+"월 세일 일정 <small class=\"en\">"+MF[st.m]+" Sales</small>"}
+  out.sort(function(a,b){return a.s<b.s?-1:1});
+  out.forEach(function(e){var b=br(e.b);
+    h+='<div class="ev" style="--c:'+b.color+'"><div class="dot"></div><div><b>'+b.name+" "+e.t+'</b><span class="en2">'+b.en+" "+e.te+'</span><span class="dt">'+fmt(e.s)+(e.e?" – "+fmt(e.e):" ~ 종료일 미정")+' <i>/</i> '+fe(e.s)+(e.e?" – "+fe(e.e)+", "+e.e.slice(0,4):" – End date TBA")+'</span><span class="bds">'+bg(dd(e))+bg(e.st)+'</span></div></div>'});
+  if(!out.length)h='<div class="empty">'+(st.on.length?"이 기간에 등록된 세일이 없어요.<br><small class=\"en\" style=\"margin:0\">No sales listed for this period.</small>":"위에서 브랜드를 선택하면 세일 일정이 나타나요.<br><small class=\"en\" style=\"margin:0\">Select a brand above to see its sales.</small>")+'</div>';
+  document.getElementById("events").innerHTML=h;
+  document.getElementById("clear").hidden=!st.sel;
+}
+function all(){chips();cal();list()}
+document.getElementById("brands").onclick=function(e){var b=e.target.closest("[data-b]");if(!b)return;
+  var i=st.on.indexOf(b.dataset.b);if(i>-1)st.on.splice(i,1);else st.on.push(b.dataset.b);save();all()};
+document.getElementById("grid").onclick=function(e){var d=e.target.closest("[data-d]");if(!d)return;
+  st.sel=st.sel===d.dataset.d?null:d.dataset.d;cal();list()};
+document.getElementById("clear").onclick=function(){st.sel=null;cal();list()};
+function go(n){st.m+=n;if(st.m<0){st.m=11;st.y--}if(st.m>11){st.m=0;st.y++}st.sel=null;cal();list()}
+document.getElementById("prev").onclick=function(){go(-1)};
+document.getElementById("next").onclick=function(){go(1)};
+all();
+</script>
+</body>
+</html>
