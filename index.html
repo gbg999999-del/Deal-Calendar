@@ -100,6 +100,16 @@ h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
 .acts{display:flex;gap:6px}
 .ev>div:not(.dot){flex:1;min-width:0}
 .addcal{display:block;flex:0 0 calc(50% - 3px);min-width:0;height:40px;overflow:hidden;margin-top:8px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;text-align:center;cursor:pointer}
+a.addcal{text-decoration:none}
+.rem{display:flex;align-items:center;gap:4px;margin-top:8px}
+.ev .rl{font-size:11px;color:var(--muted);margin-right:2px;white-space:nowrap}
+.rl small{display:block;font-size:9px}
+.rb{flex:1;min-width:0;padding:3px 2px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);font:inherit;font-size:11px;line-height:1.2;cursor:pointer}
+.rb small{display:block;font-size:8px;opacity:.85}
+.rb[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sp{display:flex;gap:6px;margin-top:6px}
+.spb{display:block;flex:1;min-width:0;height:40px;overflow:hidden;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer}
+.spb small{display:block;font-size:10px;color:var(--muted)}
 .addcal small{display:block;font-size:10px;color:var(--muted)}
 .addcal svg{vertical-align:-2px;margin-right:4px}
 .en{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
@@ -152,10 +162,11 @@ for(var k=0;k<7;k++){var yy=2026+Math.floor((11+k)/12),mm=(11+k)%12;EVENTS.push(
 // 한국 공휴일(대체공휴일 포함): 2026년 12월~2027년 12월, 우주항공청 2027년 월력요항 기준
 var HOL={"2026-12-25":"성탄절","2027-01-01":"신정","2027-02-06":"설날","2027-02-07":"설날","2027-02-08":"설날","2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석","2027-09-15":"추석","2027-09-16":"추석","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일"};
 var KEY="sale-cal-brands",today=new Date();
-var st={y:today.getFullYear(),m:today.getMonth(),sel:null,cat:"all",dd:[],on:BRANDS.map(function(b){return b.id})};
+var st={y:today.getFullYear(),m:today.getMonth(),sel:null,cat:"all",dd:[],al:{},on:BRANDS.map(function(b){return b.id})};
 try{var sv=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(sv))st.on=sv.filter(function(id){return BRANDS.some(function(b){return b.id===id})})}catch(e){}
+try{var sa=JSON.parse(localStorage.getItem("sale-cal-alarm"));if(sa&&typeof sa==="object")st.al=sa}catch(e){}
 try{var sd=JSON.parse(localStorage.getItem("sale-cal-dday"));if(Array.isArray(sd))st.dd=sd}catch(e){}
-function save(){try{localStorage.setItem("sale-cal-dday",JSON.stringify(st.dd))}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(st.on))}catch(e){}}
+function save(){try{localStorage.setItem("sale-cal-alarm",JSON.stringify(st.al))}catch(e){}try{localStorage.setItem("sale-cal-dday",JSON.stringify(st.dd))}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(st.on))}catch(e){}}
 function ds(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
 function br(id){return BRANDS.filter(function(b){return b.id===id})[0]}
 function act(){return EVENTS.filter(function(e){return st.on.indexOf(e.b)>-1})}
@@ -202,7 +213,7 @@ function list(){
     out=ev.filter(function(e){return e.s<=z&&(e.e||e.s)>=a});lt.innerHTML=(st.m+1)+"월 세일 일정 <small class=\"en\">"+MF[st.m]+" Sales</small>"}
   out.sort(function(a,b){return a.s<b.s?-1:1});
   out.forEach(function(e){var b=br(e.b),k=e.b+"|"+e.s,up=e.s>TD(),on=st.dd.indexOf(k)>-1;
-    h+='<div class="ev" style="--c:'+b.color+'"><div class="dot"></div><div><b><a class="tl" href="'+b.url+'" target="_blank" rel="noopener noreferrer">'+b.name+" "+e.t+' <span aria-hidden="true">↗</span></a></b><span class="en2">'+b.en+" "+e.te+'</span><span class="dt">'+fmt(e.s)+(e.e?" – "+fmt(e.e):" ~ 종료일 미정")+' <i>/</i> '+fe(e.s)+(e.e?" – "+fe(e.e)+", "+e.e.slice(0,4):" – End date TBA")+'</span><span class="bds">'+(up?"":bg(dd(e)))+bg(e.st)+'</span><div class="acts"><button class="addcal" data-s="'+k+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>공유하기 <small>Share</small></button>'+(DL&&(e.e||e.s)>=TD()?'<button class="addcal" data-c="'+k+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>삼성 캘린더에 추가 <small>Add to Samsung Calendar</small></button>':'')+'</div></div></div>'});
+    h+='<div class="ev" style="--c:'+b.color+'"><div class="dot"></div><div><b><a class="tl" href="'+b.url+'" target="_blank" rel="noopener noreferrer">'+b.name+" "+e.t+' <span aria-hidden="true">↗</span></a></b><span class="en2">'+b.en+" "+e.te+'</span><span class="dt">'+fmt(e.s)+(e.e?" – "+fmt(e.e):" ~ 종료일 미정")+' <i>/</i> '+fe(e.s)+(e.e?" – "+fe(e.e)+", "+e.e.slice(0,4):" – End date TBA")+'</span><span class="bds">'+(up?"":bg(dd(e)))+bg(e.st)+'</span>'+(e.s>=TD()?remHtml(k):'')+'<div class="acts"><button class="addcal" data-s="'+k+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>공유하기 <small>Share</small></button>'+((e.e||e.s)>=TD()?(DL?'<button class="addcal" data-c="'+k+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>삼성 캘린더에 추가 <small>Add to Samsung Calendar</small></button>':'<a class="addcal" href="'+gcalUrl(e)+'" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>삼성 캘린더에 추가 <small>Add via Google Calendar</small></a>'):'')+'</div></div></div>'});
   if(!out.length)h='<div class="empty">'+(st.on.length?"이 기간에 등록된 세일이 없어요.<br><small class=\"en\" style=\"margin:0\">No sales listed for this period.</small>":"위에서 브랜드를 선택하면 세일 일정이 나타나요.<br><small class=\"en\" style=\"margin:0\">Select a brand above to see its sales.</small>")+'</div>';
   document.getElementById("events").innerHTML=h;
   document.getElementById("clear").hidden=!st.sel;
@@ -214,33 +225,50 @@ document.getElementById("grid").onclick=function(e){var d=e.target.closest("[dat
   st.sel=st.sel===d.dataset.d?null:d.dataset.d;cal();list()};
 document.getElementById("clear").onclick=function(){st.sel=null;cal();list()};
 function shareText(e){var b=br(e.b);return b.name+" "+e.t+(e.st==="예상"?" (예상)":"")+"\n"+fmt(e.s)+(e.e?" ~ "+fmt(e.e):" ~ 종료일 미정")}
+var ANDROID=/Android/i.test(navigator.userAgent);
+function flash(btn,ko,en){var o=btn.innerHTML;btn.innerHTML=ko+" <small>"+en+"</small>";setTimeout(function(){btn.innerHTML=o},2500)}
+function copyText(btn){
+  var text=decodeURIComponent(btn.dataset.copy);
+  function legacy(){var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(t);flash(btn,ok?"복사했어요":"복사하지 못했어요",ok?"Copied":"Couldn’t copy")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){flash(btn,"복사했어요","Copied")}).catch(legacy);else legacy()}
+function intent(text,pkg){return "intent:#Intent;action=android.intent.action.SEND;type=text/plain;"+(pkg?"package="+pkg+";":"")+"S.android.intent.extra.TEXT="+encodeURIComponent(text)+";end"}
 function shareEv(btn){
   var e=EVENTS.filter(function(q){return q.b+"|"+q.s===btn.dataset.s})[0];if(!e)return;
-  var text=shareText(e),full=text,orig=btn.innerHTML;
-  function done(ko,en){btn.innerHTML=ko+" <small>"+en+"</small>";setTimeout(function(){btn.innerHTML=orig},2500)}
-  function copy(){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(full).then(function(){done("복사했어요","Copied")});return Promise.reject()}
-  function legacy(){var t=document.createElement("textarea");t.value=full;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(t);done(ok?"복사했어요":"복사하지 못했어요",ok?"Copied":"Couldn’t copy")}
-  if(navigator.share){navigator.share({text:text}).catch(function(err){if(err&&err.name==="AbortError")return;copy().catch(legacy)})}
-  else copy().catch(legacy)
+  var text=shareText(e),acts=btn.closest(".acts"),old=acts.parentNode.querySelector(".sp");
+  if(old){old.remove();return}
+  function panel(){
+    var enc=encodeURIComponent(text),h='<div class="sp"><a class="spb" href="sms:?&body='+enc+'">문자 <small>Messages</small></a>';
+    if(ANDROID)h+='<a class="spb" href="'+intent(text,"com.kakao.talk")+'">카카오톡 <small>KakaoTalk</small></a><a class="spb" href="'+intent(text)+'">다른 앱 <small>More apps</small></a>';
+    h+='<button class="spb" data-copy="'+enc+'">복사 <small>Copy</small></button></div>';
+    acts.insertAdjacentHTML("afterend",h)}
+  if(navigator.share){navigator.share({text:text}).catch(function(err){if(err&&err.name==="AbortError")return;panel()})}
+  else panel()
 }
 document.getElementById("events").onclick=function(ev){
+  var rb=ev.target.closest("[data-r]");if(rb){var v=rb.dataset.r,ix=v.lastIndexOf("|");st.al[v.slice(0,ix)]=+v.slice(ix+1);save();list();return}
+  var cp=ev.target.closest("[data-copy]");if(cp){copyText(cp);return}
   var sh=ev.target.closest("[data-s]");if(sh){shareEv(sh);return}
   var c=ev.target.closest("[data-c]");
   if(c){var x=EVENTS.filter(function(q){return q.b+"|"+q.s===c.dataset.c})[0];if(!x||!DL)return;
-    DL.save({filename:"deal-"+x.b+"-"+x.s+".ics",data:buildIcs([x])}).then(function(){c.innerHTML="저장했어요 <small>Saved. Open the file.</small>"}).catch(function(err){if(err&&err.code==="declined")return;c.innerHTML="저장할 수 없어요 <small>Can’t save here</small>"});return}
+    DL.save({filename:"deal-"+x.b+"-"+x.s+".ics",data:buildIcs([x])}).then(function(){c.innerHTML="저장했어요 <small>Saved. Open the file.</small>"}).catch(function(err){if(err&&err.code==="declined")return;c.outerHTML='<a class="addcal" href="'+gcalUrl(x)+'" target="_blank" rel="noopener noreferrer">구글 캘린더로 추가 <small>Tap to open Google Calendar</small></a>'
+    });return}
   var b=ev.target.closest("[data-k]");if(!b)return;var k=b.dataset.k,i=st.dd.indexOf(k);if(i>-1)st.dd.splice(i,1);else st.dd.push(k);save();cal();list()};
 function go(n){st.m+=n;if(st.m<0){st.m=11;st.y--}if(st.m>11){st.m=0;st.y++}st.sel=null;cal();list()}
 document.getElementById("prev").onclick=function(){go(-1)};
 document.getElementById("next").onclick=function(){go(1)};
 var DL=null,BS=String.fromCharCode(92),CRLF=String.fromCharCode(13,10);
 function nd(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1));return d.toISOString().slice(0,10).replace(/-/g,"")}
+function gcalUrl(e){var b=br(e.b),end=e.e||e.s;return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(b.name+" "+e.t+(e.st==="예상"?" (예상)":""))+"&dates="+e.s.replace(/-/g,"")+"/"+nd(end)+"&details="+encodeURIComponent(b.en+" "+e.te+" / "+e.st)}
 function esc(t){return String(t).split(BS).join(BS+BS).split(";").join(BS+";").split(",").join(BS+",")}
 function pending(){var t=TD();return act().filter(function(e){return (e.e||e.s)>=t})}
+function alarmLines(e){var n=st.al[e.b+"|"+e.s];if(n===undefined||n<0)return null;var h=24*n-9,tr=h>0?"-PT"+h+"H":"PT"+(-h)+"H";return ["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(br(e.b).name+" "+e.t),"TRIGGER:"+tr,"END:VALARM"].join(CRLF)}
+var REM=[[-1,"없음","Off"],[0,"당일","Day of"],[1,"1일 전","1 day"],[3,"3일 전","3 days"],[7,"7일 전","7 days"]];
+function remHtml(k){var cur=st.al[k];if(cur===undefined)cur=-1;var h='<div class="rem"><span class="rl">알림 <small>Reminder</small></span>';REM.forEach(function(r){h+='<button class="rb" aria-pressed="'+(cur===r[0])+'" data-r="'+k+'|'+r[0]+'">'+r[1]+'<small>'+r[2]+'</small></button>'});return h+'</div>'}
 function buildIcs(list){
   var stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Deal Calendar//KO","CALSCALE:GREGORIAN","X-WR-CALNAME:할인달력"];
   list.forEach(function(e){var b=br(e.b),end=e.e||e.s;
-    L.push("BEGIN:VEVENT","UID:"+e.b+"-"+e.s+"@deal-calendar","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+e.s.replace(/-/g,""),"DTEND;VALUE=DATE:"+nd(end),"SUMMARY:"+esc(b.name+" "+e.t+(e.st==="예상"?" (예상)":"")),"DESCRIPTION:"+esc(b.en+" "+e.te+" / "+e.st),"END:VEVENT")});
-  L.push("END:VCALENDAR");return L.join(CRLF)+CRLF}
+    L.push("BEGIN:VEVENT","UID:"+e.b+"-"+e.s+"@deal-calendar","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+e.s.replace(/-/g,""),"DTEND;VALUE=DATE:"+nd(end),"SUMMARY:"+esc(b.name+" "+e.t+(e.st==="예상"?" (예상)":"")),"DESCRIPTION:"+esc(b.en+" "+e.te+" / "+e.st),alarmLines(e),"END:VEVENT")});
+  L.push("END:VCALENDAR");return L.filter(Boolean).join(CRLF)+CRLF}
 try{claude.use("downloads").then(function(d){DL=d;if(d)list()}).catch(function(){})}catch(e){}
 all();
 </script>
