@@ -11,30 +11,40 @@
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   --bg:#f6f5f2;--surface:#fff;--ink:#1c1b19;--muted:#77746d;--line:#e4e1da;--today:#1c1b19;--todayfg:#fff;
-  --zara:#1c1b19;--oy:#9ac31c;--8s:#2f6fed;
+  --zara:#1c1b19;--oy:#9ac31c;--8s:#2f6fed;--uq:#ff0000;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#151514;--surface:#1f1f1d;--ink:#f0eee9;--muted:#9a978f;--line:#33322f;--today:#f0eee9;--todayfg:#151514;
-  --zara:#f0eee9;--oy:#a3d242;--8s:#6f9bff;}}
+  --zara:#f0eee9;--oy:#a3d242;--8s:#6f9bff;--uq:#ff5a5a;}}
 :root[data-theme="dark"]{
   --bg:#151514;--surface:#1f1f1d;--ink:#f0eee9;--muted:#9a978f;--line:#33322f;--today:#f0eee9;--todayfg:#151514;
-  --zara:#f0eee9;--oy:#a3d242;--8s:#6f9bff;}
+  --zara:#f0eee9;--oy:#a3d242;--8s:#6f9bff;--uq:#ff5a5a;}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:430px;margin:0 auto;padding:20px 14px 48px}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
-.brands{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chip{display:inline-flex;align-items:center;justify-content:center;height:52px;min-width:100px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;opacity:.5;filter:grayscale(1)}
+.cats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.cats::-webkit-scrollbar{display:none}
+.cat{display:inline-flex;align-items:baseline;gap:3px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
+.cat small{font-size:8px;opacity:.8}
+.cat[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.soon{color:var(--muted);font-size:13px;padding:6px 2px}
+.soon small{font-size:11px}
+.brands{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:50px;padding:0 9px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;opacity:.5;filter:grayscale(1)}
 .lg{display:block;line-height:1;white-space:nowrap}
-.lg-zara{font:700 27px/1 "Bodoni Moda",Didot,"Times New Roman",serif;letter-spacing:-.01em;color:var(--zara)}
-.lg-oy{font:800 17px/1 "Noto Sans KR",sans-serif;letter-spacing:-.02em;color:var(--oy)}
-.lg-8s{font:500 20px/1 "Noto Sans KR",sans-serif;color:var(--ink);letter-spacing:-.04em}
-.lg-8s b{font-weight:800;font-size:29px;vertical-align:-3px}
+.lg-zara{font:700 14px/1 "Bodoni Moda",Didot,"Times New Roman",serif;letter-spacing:-.01em;color:var(--zara)}
+.lg-oy{font:800 9px/1 "Noto Sans KR",sans-serif;letter-spacing:-.02em;color:var(--oy)}
+.lg-uq{font:800 9px/1 "Noto Sans KR",sans-serif;color:#fff;background:#ff0000;padding:3px 5px;letter-spacing:.03em}
+.lg-8s{font:500 10px/1 "Noto Sans KR",sans-serif;color:var(--ink);letter-spacing:-.04em}
+.lg-8s b{font-weight:800;font-size:15px;vertical-align:-2px}
 .chip[aria-pressed="true"]{border-color:var(--c);opacity:1;filter:none}
 .bar.dd{font-weight:700}
 .bar.est{opacity:.55}
+.bar.lb{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;line-height:1.25;padding:1px 4px}
 .bd{font-style:normal;font-weight:500;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);margin-left:6px;vertical-align:1px}
 :focus-visible{outline:2px solid var(--8s);outline-offset:2px}
 .cal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -44,15 +54,18 @@ h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .wd{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
 .wd:first-child,.sun{color:#d5483a}
-.day{min-height:62px;padding:4px 3px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day{min-height:62px;padding:4px 3px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .day:hover{background:var(--bg)}
 .day.off{opacity:.3}
 .day.sel{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .n{font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;margin-left:1px}
-.day.today .n{background:var(--today);color:var(--todayfg);font-weight:700}
+.day.sun .n,.day.hol .n{color:#d5483a}
+.day.today .n{background:#ff4d8d;color:#fff;font-weight:700}
 .bar{height:5px;border-radius:3px;background:var(--c)}
 .bar.t{height:auto;min-height:15px;padding:0 4px;font-size:10px;line-height:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:root:not([data-theme="light"]) .bar.t.dk{color:#151514}
+.bar.dk{background:#1c1b19}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar.dk{background:#6e6b64}}
+:root[data-theme="dark"] .bar.dk{background:#6e6b64}
 .list{margin-top:22px}
 .lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .lh h3{font-size:15px;margin:0}
@@ -66,12 +79,36 @@ h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
 .ev .bds{margin-top:6px}
 .bds .bd{display:inline-block;margin:0 6px 0 0}
 .bd small{font-size:10px;opacity:.75}
+.ddbtn{display:inline-flex;gap:4px;align-items:baseline;font:inherit;font-size:11px;padding:1px 9px;border-radius:999px;border:1px dashed var(--muted);background:transparent;color:var(--muted);cursor:pointer}
+.ddbtn[aria-pressed="true"]{border:1px solid #ff4d8d;background:#ff4d8d;color:#fff}
+.ddbtn small{font-size:10px;opacity:.85}
+.scal{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.scal svg{flex:none}
+.hint{color:var(--muted);font-size:12px;margin:6px 2px 0}
+.bar b{font-weight:800;margin-right:3px}
+.grid{overflow:hidden}
+.ev1{position:relative;height:14px;flex:none}
+.lbl{position:absolute;left:3px;top:0;font-size:8.5px;line-height:10px;font-weight:700;color:var(--c);white-space:nowrap;pointer-events:none;z-index:2}
+.lbl.rt{left:auto;right:3px}
+.thin{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
+.thin.fs{left:2px;border-radius:2px 0 0 2px}
+.thin.ls{right:2px;border-radius:0 2px 2px 0}
+.thin.fs.ls{border-radius:2px}
+.ev1.est{opacity:.55}
+.tl{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.tl span{font-size:12px;color:var(--muted)}
+.acts{display:flex;gap:6px}
+.ev>div:not(.dot){flex:1;min-width:0}
+.addcal{display:block;flex:0 0 calc(50% - 3px);min-width:0;height:40px;overflow:hidden;margin-top:8px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;line-height:1.3;text-align:center;cursor:pointer}
+.addcal small{display:block;font-size:10px;color:var(--muted)}
+.addcal svg{vertical-align:-2px;margin-right:4px}
 .en{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
 .link .en{margin-left:4px}
 .dot{flex:none;width:4px;border-radius:2px;background:var(--c)}
 .empty{color:var(--muted);padding:14px 0}
 .note{margin-top:26px;color:var(--muted);font-size:12px}
-@media (max-width:520px){.bar.t{font-size:0;min-height:5px;height:5px;padding:0}.bar.dd{font-size:9px;min-height:14px;height:auto;padding:0 3px;line-height:14px}.bar.dd .rest{display:none}.day{min-height:56px}}
+.bar.t{font-size:9px;padding:0 3px}.day{min-height:56px}
+@media (min-width:600px){body{background:var(--surface)}main{background:var(--bg);box-shadow:0 0 0 1px var(--line);min-height:100dvh}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -79,6 +116,7 @@ h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
 <main>
   <h1>할인달력 <small class="en" style="font-size:15px;font-weight:500;margin-left:4px">Deal Calendar</small></h1>
   <p class="sub">보고 싶은 브랜드를 선택하면 세일 일정만 달력에 표시돼요. <span style="opacity:.8">Select a brand to see only its sales on the calendar.</span></p>
+  <div class="cats" id="cats" role="tablist" aria-label="대분류 Category"></div>
   <div class="brands" id="brands" role="group" aria-label="브랜드 선택"></div>
   <section class="cal">
     <div class="nav">
@@ -92,42 +130,53 @@ h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
     <div class="lh"><h3 id="lt"></h3><button class="link" id="clear" hidden>이번 달 전체 보기 <small class="en">View month</small></button></div>
     <div id="events"></div>
   </section>
-  <p class="note">※ 2026년 12월 20일 기준으로 보도·공식 안내를 확인한 일정이에요. "예상"은 공식 발표 전이고, 자라는 종료일이 아직 발표되지 않았어요. 실제 일정은 각 브랜드 공지를 확인해 주세요. <span class="en" style="margin:0;font-size:inherit">As of Dec 20, 2026, based on press reports and official announcements. “Expected” means not yet officially announced, and ZARA has not announced an end date. Please check each brand’s official notice.</span></p>
+  <p class="note">※ 2026년 12월 20일 기준으로 보도·공식 안내를 확인한 일정이에요. "예상"은 공식 발표 전 일정이에요. 실제 일정은 각 브랜드 공지를 확인해 주세요. <span class="en" style="margin:0;font-size:inherit">As of Dec 20, 2026, based on press reports and official announcements. “Expected” means not yet officially announced. Please check each brand’s official notice.</span></p>
 </main>
 <script>
 // ===== 브랜드 / 일정 데이터: 브랜드를 추가하려면 BRANDS와 EVENTS에 항목을 더하세요 =====
 var BRANDS=[
-  {id:"zara",name:"자라",en:"ZARA",logo:"ZARA",color:"var(--zara)",dark:true},
-  {id:"oy",name:"올리브영",en:"OLIVE YOUNG",logo:"OLIVE YOUNG",color:"var(--oy)"},
-  {id:"8s",name:"에잇세컨즈",en:"8seconds",logo:"<b>8</b>seconds",color:"var(--8s)"}
+  {id:"zara",cat:"fashion",name:"자라",en:"ZARA",logo:"ZARA",url:"https://www.zara.com/kr/",color:"var(--zara)",dark:true},
+  {id:"oy",cat:"beauty",name:"올리브영",en:"OLIVE YOUNG",logo:"OLIVE YOUNG",url:"https://www.oliveyoung.co.kr/",color:"var(--oy)"},
+  {id:"8s",cat:"fashion",name:"에잇세컨즈",en:"8seconds",logo:"<b>8</b>seconds",url:"https://www.ssfshop.com/8seconds/main?dspCtgryNo=&brandShopNo=BDMA07A01&brndShopId=8SBSS&leftBrandNM=",color:"var(--8s)"},
+  {id:"uq",cat:"fashion",name:"유니클로",en:"UNIQLO",logo:"UNIQLO",url:"https://www.uniqlo.com/kr/ko/",color:"var(--uq)"}
 ];
 var EVENTS=[
+  {b:"uq",t:"홀리데이 기프트 위크",te:"Holiday Gift Week",s:"2026-12-18",e:"2026-12-24",st:"확정"},
   {b:"8s",t:"FW 슈퍼세일",te:"FW Super Sale",s:"2026-12-10",e:"2027-01-06",st:"확정"},
-  {b:"zara",t:"겨울 시즌오프",te:"Winter Sale",s:"2026-12-16",e:null,st:"확정"},
+  {b:"zara",t:"겨울 시즌오프",te:"Winter Sale",s:"2026-12-16",e:"2026-12-31",st:"확정"},
   {b:"oy",t:"12월 올영세일",te:"Seasonal Sale",s:"2026-11-29",e:"2026-12-05",st:"확정"},
   {b:"oy",t:"3월 올영세일",te:"Seasonal Sale",s:"2027-03-01",e:"2027-03-07",st:"예상"}
 ];
 // ==============================================================================
 for(var k=0;k<7;k++){var yy=2026+Math.floor((11+k)/12),mm=(11+k)%12;EVENTS.push({b:"oy",t:"올리브 데이",te:"Olive Day",s:ds(yy,mm,25),e:ds(yy,mm,27),st:"정기"})}
+// 한국 공휴일(대체공휴일 포함): 2026년 12월~2027년 12월, 우주항공청 2027년 월력요항 기준
+var HOL={"2026-12-25":"성탄절","2027-01-01":"신정","2027-02-06":"설날","2027-02-07":"설날","2027-02-08":"설날","2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석","2027-09-15":"추석","2027-09-16":"추석","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일"};
 var KEY="sale-cal-brands",today=new Date();
-var st={y:today.getFullYear(),m:today.getMonth(),sel:null,on:BRANDS.map(function(b){return b.id})};
+var st={y:today.getFullYear(),m:today.getMonth(),sel:null,cat:"all",dd:[],on:BRANDS.map(function(b){return b.id})};
 try{var sv=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(sv))st.on=sv.filter(function(id){return BRANDS.some(function(b){return b.id===id})})}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st.on))}catch(e){}}
+try{var sd=JSON.parse(localStorage.getItem("sale-cal-dday"));if(Array.isArray(sd))st.dd=sd}catch(e){}
+function save(){try{localStorage.setItem("sale-cal-dday",JSON.stringify(st.dd))}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(st.on))}catch(e){}}
 function ds(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
 function br(id){return BRANDS.filter(function(b){return b.id===id})[0]}
 function act(){return EVENTS.filter(function(e){return st.on.indexOf(e.b)>-1})}
 function fmt(s){var p=s.split("-");return +p[1]+"월 "+ +p[2]+"일"}
 var MF=["January","February","March","April","May","June","July","August","September","October","November","December"],MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],TR={"진행 중":"Ongoing","종료":"Ended","확정":"Confirmed","예상":"Expected","정기":"Regular"};
 function fe(s){var p=s.split("-");return MS[+p[1]-1]+" "+(+p[2])}
+function TD(){return ds(today.getFullYear(),today.getMonth(),today.getDate())}
 function bg(k){return '<em class="bd">'+k+(TR[k]?' <small>'+TR[k]+'</small>':'')+'</em>'}
 function dd(e){var t=ds(today.getFullYear(),today.getMonth(),today.getDate());var n=Math.round((new Date(e.s)-new Date(t))/864e5);if(n>0)return"D-"+n;if(n===0)return"D-DAY";if(!e.e)return"진행 중";return e.e>=t?"진행 중":"종료"}
+var CATS=[{id:"all",ko:"전체",en:"All"},{id:"fashion",ko:"패션",en:"Fashion"},{id:"beauty",ko:"뷰티",en:"Beauty"},{id:"mart",ko:"마트",en:"Mart"},{id:"dept",ko:"백화점",en:"Department Store"},{id:"online",ko:"온라인 쇼핑",en:"Online Shopping"}];
+document.getElementById("cats").onclick=function(e){var c=e.target.closest("[data-cat]");if(!c)return;st.cat=c.dataset.cat;chips()};
 function chips(){
-  var h="";BRANDS.forEach(function(b){var on=st.on.indexOf(b.id)>-1;
+  var h="";BRANDS.filter(function(b){return st.cat==="all"||b.cat===st.cat}).forEach(function(b){var on=st.on.indexOf(b.id)>-1;
     h+='<button class="chip" style="--c:'+b.color+'" aria-pressed="'+on+'" aria-label="'+b.name+'" data-b="'+b.id+'"><span class="lg lg-'+b.id+'">'+b.logo+'</span></button>'});
+  if(!h)h='<span class="soon">준비 중이에요 <small>Coming soon</small></span>';
   document.getElementById("brands").innerHTML=h;
+  var ch="";CATS.forEach(function(c){ch+='<button class="cat" role="tab" aria-selected="'+(st.cat===c.id)+'" data-cat="'+c.id+'">'+c.ko+' <small>'+c.en+'</small></button>'});
+  document.getElementById("cats").innerHTML=ch;
 }
 function cal(){
-  var y=st.y,m=st.m,first=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate(),prevLen=new Date(y,m,0).getDate(),ev=act();
+  var y=st.y,m=st.m,first=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate(),prevLen=new Date(y,m,0).getDate(),ev=act(),lanes=BRANDS.filter(function(b){return st.on.indexOf(b.id)>-1});
   document.getElementById("title").textContent=MF[m]+" "+y;
   var h="";["SUN","MON","TUE","WED","THU","FRI","SAT"].forEach(function(w){h+='<div class="wd">'+w+'</div>'});
   var td=ds(today.getFullYear(),today.getMonth(),today.getDate()),cells=Math.ceil((first+len)/7)*7;
@@ -137,10 +186,12 @@ function cal(){
     else if(i>=first+len){d=i-first-len+1;dt=new Date(y,m+1,d);off=true}
     else{d=i-first+1;dt=new Date(y,m,d)}
     var s=ds(dt.getFullYear(),dt.getMonth(),dt.getDate()),bars="";
-    ev.forEach(function(e){if(e.s<=s&&s<=(e.e||e.s)){
-      var b=br(e.b),nm=b.name+" "+e.t,start=e.s===s,lab=start?'<span>D-DAY</span><span class="rest"> '+nm+'</span>':(i%7===0?nm:"&nbsp;");
-      bars+='<div class="bar t'+(start?" dd":"")+(e.st==="예상"?" est":"")+(b.dark?" dk":"")+'" style="--c:'+b.color+'">'+lab+'</div>'}});
-    h+='<button class="day'+(off?" off":"")+(s===td?" today":"")+(s===st.sel?" sel":"")+'" data-d="'+s+'" aria-label="'+fmt(s)+'"><span class="n">'+d+'</span>'+bars+'</button>';
+    lanes.forEach(function(b){
+      var e=ev.filter(function(x){return x.b===b.id&&x.s<=s&&s<=(x.e||x.s)})[0];
+      if(!e){bars+='<div class="ev1"></div>';return}
+      var nm=b.name+" "+e.t,start=e.s===s,last=s===(e.e||e.s);
+      bars+='<div class="ev1'+(e.st==="예상"?" est":"")+'" style="--c:'+b.color+'">'+(start?'<span class="lbl'+(i%7===6?" rt":"")+'">'+nm+'</span>':'')+'<i class="thin'+(start?" fs":"")+(last?" ls":"")+'"></i></div>'});
+    h+='<button class="day'+(off?" off":"")+(i%7===0?" sun":"")+(HOL[s]?" hol":"")+(s===td?" today":"")+(s===st.sel?" sel":"")+'" data-d="'+s+'" aria-label="'+fmt(s)+'"><span class="n">'+d+'</span>'+bars+'</button>';
   }
   document.getElementById("grid").innerHTML=h;
 }
@@ -150,8 +201,8 @@ function list(){
   else{var a=ds(st.y,st.m,1),z=ds(st.y,st.m,new Date(st.y,st.m+1,0).getDate());
     out=ev.filter(function(e){return e.s<=z&&(e.e||e.s)>=a});lt.innerHTML=(st.m+1)+"월 세일 일정 <small class=\"en\">"+MF[st.m]+" Sales</small>"}
   out.sort(function(a,b){return a.s<b.s?-1:1});
-  out.forEach(function(e){var b=br(e.b);
-    h+='<div class="ev" style="--c:'+b.color+'"><div class="dot"></div><div><b>'+b.name+" "+e.t+'</b><span class="en2">'+b.en+" "+e.te+'</span><span class="dt">'+fmt(e.s)+(e.e?" – "+fmt(e.e):" ~ 종료일 미정")+' <i>/</i> '+fe(e.s)+(e.e?" – "+fe(e.e)+", "+e.e.slice(0,4):" – End date TBA")+'</span><span class="bds">'+bg(dd(e))+bg(e.st)+'</span></div></div>'});
+  out.forEach(function(e){var b=br(e.b),k=e.b+"|"+e.s,up=e.s>TD(),on=st.dd.indexOf(k)>-1;
+    h+='<div class="ev" style="--c:'+b.color+'"><div class="dot"></div><div><b><a class="tl" href="'+b.url+'" target="_blank" rel="noopener noreferrer">'+b.name+" "+e.t+' <span aria-hidden="true">↗</span></a></b><span class="en2">'+b.en+" "+e.te+'</span><span class="dt">'+fmt(e.s)+(e.e?" – "+fmt(e.e):" ~ 종료일 미정")+' <i>/</i> '+fe(e.s)+(e.e?" – "+fe(e.e)+", "+e.e.slice(0,4):" – End date TBA")+'</span><span class="bds">'+(up?"":bg(dd(e)))+bg(e.st)+'</span><div class="acts"><button class="addcal" data-s="'+k+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>공유하기 <small>Share</small></button>'+(DL&&(e.e||e.s)>=TD()?'<button class="addcal" data-c="'+k+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>삼성 캘린더에 추가 <small>Add to Samsung Calendar</small></button>':'')+'</div></div></div>'});
   if(!out.length)h='<div class="empty">'+(st.on.length?"이 기간에 등록된 세일이 없어요.<br><small class=\"en\" style=\"margin:0\">No sales listed for this period.</small>":"위에서 브랜드를 선택하면 세일 일정이 나타나요.<br><small class=\"en\" style=\"margin:0\">Select a brand above to see its sales.</small>")+'</div>';
   document.getElementById("events").innerHTML=h;
   document.getElementById("clear").hidden=!st.sel;
@@ -162,9 +213,35 @@ document.getElementById("brands").onclick=function(e){var b=e.target.closest("[d
 document.getElementById("grid").onclick=function(e){var d=e.target.closest("[data-d]");if(!d)return;
   st.sel=st.sel===d.dataset.d?null:d.dataset.d;cal();list()};
 document.getElementById("clear").onclick=function(){st.sel=null;cal();list()};
+function shareText(e){var b=br(e.b);return b.name+" "+e.t+(e.st==="예상"?" (예상)":"")+"\n"+fmt(e.s)+(e.e?" ~ "+fmt(e.e):" ~ 종료일 미정")}
+function shareEv(btn){
+  var e=EVENTS.filter(function(q){return q.b+"|"+q.s===btn.dataset.s})[0];if(!e)return;
+  var text=shareText(e),full=text,orig=btn.innerHTML;
+  function done(ko,en){btn.innerHTML=ko+" <small>"+en+"</small>";setTimeout(function(){btn.innerHTML=orig},2500)}
+  function copy(){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(full).then(function(){done("복사했어요","Copied")});return Promise.reject()}
+  function legacy(){var t=document.createElement("textarea");t.value=full;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(t);done(ok?"복사했어요":"복사하지 못했어요",ok?"Copied":"Couldn’t copy")}
+  if(navigator.share){navigator.share({text:text}).catch(function(err){if(err&&err.name==="AbortError")return;copy().catch(legacy)})}
+  else copy().catch(legacy)
+}
+document.getElementById("events").onclick=function(ev){
+  var sh=ev.target.closest("[data-s]");if(sh){shareEv(sh);return}
+  var c=ev.target.closest("[data-c]");
+  if(c){var x=EVENTS.filter(function(q){return q.b+"|"+q.s===c.dataset.c})[0];if(!x||!DL)return;
+    DL.save({filename:"deal-"+x.b+"-"+x.s+".ics",data:buildIcs([x])}).then(function(){c.innerHTML="저장했어요 <small>Saved. Open the file.</small>"}).catch(function(err){if(err&&err.code==="declined")return;c.innerHTML="저장할 수 없어요 <small>Can’t save here</small>"});return}
+  var b=ev.target.closest("[data-k]");if(!b)return;var k=b.dataset.k,i=st.dd.indexOf(k);if(i>-1)st.dd.splice(i,1);else st.dd.push(k);save();cal();list()};
 function go(n){st.m+=n;if(st.m<0){st.m=11;st.y--}if(st.m>11){st.m=0;st.y++}st.sel=null;cal();list()}
 document.getElementById("prev").onclick=function(){go(-1)};
 document.getElementById("next").onclick=function(){go(1)};
+var DL=null,BS=String.fromCharCode(92),CRLF=String.fromCharCode(13,10);
+function nd(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1));return d.toISOString().slice(0,10).replace(/-/g,"")}
+function esc(t){return String(t).split(BS).join(BS+BS).split(";").join(BS+";").split(",").join(BS+",")}
+function pending(){var t=TD();return act().filter(function(e){return (e.e||e.s)>=t})}
+function buildIcs(list){
+  var stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Deal Calendar//KO","CALSCALE:GREGORIAN","X-WR-CALNAME:할인달력"];
+  list.forEach(function(e){var b=br(e.b),end=e.e||e.s;
+    L.push("BEGIN:VEVENT","UID:"+e.b+"-"+e.s+"@deal-calendar","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+e.s.replace(/-/g,""),"DTEND;VALUE=DATE:"+nd(end),"SUMMARY:"+esc(b.name+" "+e.t+(e.st==="예상"?" (예상)":"")),"DESCRIPTION:"+esc(b.en+" "+e.te+" / "+e.st),"END:VEVENT")});
+  L.push("END:VCALENDAR");return L.join(CRLF)+CRLF}
+try{claude.use("downloads").then(function(d){DL=d;if(d)list()}).catch(function(){})}catch(e){}
 all();
 </script>
 </body>
